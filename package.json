@@ -1,0 +1,21 @@
+{
+  "name": "olaf-demo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack --hostname 127.0.0.1",
+    "build": "next build --webpack",
+    "start": "next start --hostname 127.0.0.1"
+  },
+  "engines": {
+    "node": "^22.13.0 || >=23"
+  },
+  "dependencies": {
+    "@solana/spl-token": "0.4.14",
+    "@solana/web3.js": "1.98.4",
+    "next": "16.2.6",
+    "pg": "8.23.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  }
+}
