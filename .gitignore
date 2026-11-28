@@ -1,0 +1,12 @@
+/node_modules/
+/.next/
+/.olaf/
+/.env*
+/target/
+!/.env.example
+/.next-*/
+/.omx/
+/.olaf-ppt-build/
+/.vercel/
+/.DS_Store
+/output/
