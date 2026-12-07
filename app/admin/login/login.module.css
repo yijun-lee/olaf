@@ -1,0 +1,38 @@
+.page {
+  width: min(440px, calc(100% - 40px));
+  min-height: 85vh;
+  margin: 0 auto;
+  padding-top: clamp(48px, 12vh, 128px);
+}
+
+.brand {
+  display: inline-block;
+  margin-bottom: 28px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.panel {
+  padding: clamp(20px, 6vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--sky-wash);
+  box-shadow: var(--soft-shadow);
+}
+
+.panel h1 { color: var(--heading); font-size: 27px; font-weight: 550; letter-spacing: -0.035em; }
+.form { display: grid; gap: 8px; margin-top: 20px; }
+.form > label { color: var(--text); font-size: 13px; }
+.form > input {
+  min-height: 44px;
+  margin-bottom: 7px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--glass);
+  color: var(--ink);
+}
+.form > button { margin-top: 6px; }
+.error, .unavailable { color: var(--muted); font-size: 13px; }
+.unavailable { margin-top: 15px; }
