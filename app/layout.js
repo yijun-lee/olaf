@@ -1,4 +1,5 @@
 import './globals.css'
+import './checkout.css'
 
 export const metadata = {
   title: 'Olaf — 냉동 재고 금융',
