@@ -7,28 +7,30 @@ import { Icon, Topbar } from './brand'
 
 const COPY = {
   seller: {
-    title: '재고와 대출',
+    title: '판매자 · 재고와 대출',
+    assistantLabel: 'Olaf 판매자 도우미',
     hello: '어떤 재고를 맡기시겠어요?',
     hint: '수산물의 품목, 규격, 박스 수를 알려주세요.',
-    placeholder: '예: 냉동 고등어 100박스를 맡기고 싶어요',
+    placeholder: '예: 냉동 고등어 40박스를 맡기고 싶어요',
     suggestions: [
-      ['입고 의뢰', '노르웨이산 냉동 통고등어 100박스를 맡기고 싶어요. 마리당 400~600g, 박스당 20kg입니다.'],
-      ['발송 신고', '고등어 100박스를 지정 창고로 보냈어요.'],
-      ['판매 맡기기', '박스당 1.10 이상에 100박스 위탁판매를 맡길게요.'],
+      ['입고 의뢰', '노르웨이산 냉동 통고등어 40박스를 맡기고 싶어요. 마리당 400~600g, 박스당 20kg입니다.'],
+      ['발송 신고', '고등어 40박스를 지정 창고로 보냈어요.'],
+      ['판매 맡기기', '박스당 0.12 이상에 40박스 위탁판매를 맡길게요.'],
     ],
   },
   buyer: {
-    title: '구매 문의',
+    title: '구매자 · 구매 문의',
+    assistantLabel: 'Olaf 구매 도우미',
     hello: '어떤 물량이 필요하세요?',
     hint: '품목, 수량, 원하는 픽업 일정을 알려주세요.',
-    placeholder: '예: 금요일 오전까지 냉동 고등어 30박스 필요해요',
+    placeholder: '예: 금요일 오전까지 냉동 고등어 20박스 필요해요',
     suggestions: [
-      ['금요일 물량 문의', '금요일 오전까지 냉동 통고등어 30박스가 필요해요. 박스당 1.20까지 가능해요.'],
-      ['월요일 물량 문의', '월요일에 냉동 고등어 80박스 주문하고 싶어요. 박스당 1.10까지 가능합니다.'],
+      ['금요일 물량 문의', '금요일 오전까지 냉동 통고등어 20박스가 필요해요. 박스당 0.12까지 가능해요.'],
+      ['월요일 물량 문의', '월요일에 냉동 고등어 20박스 주문하고 싶어요. 박스당 0.12까지 가능합니다.'],
       ['주문 상태 조회', '내 주문 상태를 알려주세요.'],
     ],
   },
-  admin: { title: '거래 운영' },
+  admin: { title: '관리자 · 거래 운영' },
 }
 
 const ACTIONS = {
@@ -39,14 +41,14 @@ const ACTIONS = {
   set_mandate: ['위탁판매 조건 서명', '정한 가격 하한과 수량 범위 안에서 Olaf에 판매를 위임합니다.'],
   fund_order: ['구매대금 예치', '구매자 지갑에서 해당 주문 에스크로로 판매대금을 보냅니다.'],
   fund_bundle: ['묶음 주문 구매대금 예치', '구매자 지갑에서 각 주문의 에스크로로 한 번에 예치합니다. 모든 물량을 확보할 수 있을 때만 결제됩니다.'],
-  repay_for_order: ['출고 전 부분 상환', '도매상 지갑에서 Olaf 금고로 약정 원금을 보냅니다. 구매자 예치금은 그대로 보관됩니다.'],
-  approve_release: ['출고 승인', '해당 주문의 구매대금 예치와 도매상 선상환을 확인한 뒤 출고를 승인합니다.'],
+  repay_for_order: ['출고 전 부분 상환', '판매자 지갑에서 Olaf 금고로 약정 원금을 보냅니다. 구매자 예치금은 그대로 보관됩니다.'],
+  approve_release: ['출고 승인', '해당 주문의 구매대금 예치와 판매자 선상환을 확인한 뒤 출고를 승인합니다.'],
   record_handover: ['실물 인도 기록', '인도된 박스만 실제 보관 수량에서 차감합니다.'],
-  confirm_receipt: ['인수 확인 및 대금 지급', '구매자 인수를 확정하고 에스크로 판매대금 전액을 도매상에게 지급합니다.'],
+  confirm_receipt: ['인수 확인 및 대금 지급', '구매자 인수를 확정하고 에스크로 판매대금 전액을 판매자에게 지급합니다.'],
   report_issue: ['인수 문제 접수', '이 주문의 인수 확인을 보류하고 관리자에게 검토를 요청합니다.'],
   resolve_issue: ['인수 문제 처리 완료', '문제가 해결되었는지 확인해 주세요. 구매자가 다시 인수 여부를 결정할 수 있습니다.'],
   cancel_order: ['주문 취소 및 환불', '출고 승인 이전 주문을 취소하고 구매자에게 예치금을 돌려줍니다.'],
-  repay_all: ['남은 원금 완납', '도매상 지갑에서 대출 잔액을 상환합니다.'],
+  repay_all: ['남은 원금 완납', '판매자 지갑에서 대출 잔액을 상환합니다.'],
   reset_demo: ['로컬 데모 초기화', '세 역할의 로컬 시연 거래와 채팅을 초기화합니다.'],
 }
 
@@ -70,7 +72,51 @@ function value(amount, suffix = '') {
 }
 
 function tokenAmount(amount, state) {
-  return value(amount, state?.chainEnabled ? ' 테스트 USDC' : ' 모의 USDC')
+  return value(amount, ` ${paymentLabel(state)}`)
+}
+
+function paymentLabel(state) {
+  if (typeof state?.paymentLabel === 'string' && state.paymentLabel.trim()) return state.paymentLabel.trim()
+  return state?.chainEnabled ? '테스트 USDC' : '모의 USDC'
+}
+
+function paymentPerBoxLabel(state) {
+  return `${paymentLabel(state)}/박스`
+}
+
+function treasuryLabel(state) {
+  return paymentLabel(state) === 'Devnet USDC' ? 'Olaf Devnet USDC 금고' : 'Olaf 모의 금고'
+}
+
+function samplePrice(state, walletMode) {
+  return paymentLabel(state) === 'Devnet USDC' || walletMode === 'phantom' ? '0.12' : '1.10'
+}
+
+function roleCopy(role, state, walletMode) {
+  const copy = COPY[role]
+  if (!copy) return copy
+  const price = samplePrice(state, walletMode)
+  if (role === 'seller') {
+    return {
+      ...copy,
+      suggestions: [
+        copy.suggestions[0],
+        copy.suggestions[1],
+        ['판매 맡기기', `박스당 ${price} 이상에 40박스 위탁판매를 맡길게요.`],
+      ],
+    }
+  }
+  if (role === 'buyer') {
+    return {
+      ...copy,
+      suggestions: [
+        ['금요일 물량 문의', `금요일 오전까지 냉동 통고등어 20박스가 필요해요. 박스당 ${price}까지 가능해요.`],
+        ['월요일 물량 문의', `월요일에 냉동 고등어 20박스 주문하고 싶어요. 박스당 ${price}까지 가능합니다.`],
+        copy.suggestions[2],
+      ],
+    }
+  }
+  return copy
 }
 
 function specName(spec) {
@@ -110,12 +156,12 @@ function loanTermsRows(offer, state) {
   return [
     ['보관증', shortId(state?.lot?.id)],
     ['평가 대상', `${value(offer.quantity ?? state?.lot?.initial, '박스')} · ${specLine(state?.lot?.spec)}`],
-    ['단가 근거', `${offer.priceSource || 'Olaf 모의 단가표'} v${offer.priceVersion ?? 1}`],
-    ['평가 단가', value(offer.unitPrice, ' USDC/박스')],
+    ['단가 근거', `${offer.priceSource || 'Olaf 기준 단가표'} v${offer.priceVersion ?? 1}`],
+    ['평가 단가', value(offer.unitPrice, ` ${paymentPerBoxLabel(state)}`)],
     ['담보인정비율', value(offer.ltvBps / 100, '%')],
     ['대출 한도', tokenAmount(offer.limit, state)],
     ['약정 원금', tokenAmount(offer.amount, state)],
-    ['출고 기준', `${value(offer.releaseUnitPrice, ' USDC/박스')} × ${value(offer.releaseBps / 100, '%')}`],
+    ['출고 기준', `${value(offer.releaseUnitPrice, ` ${paymentPerBoxLabel(state)}`)} × ${value(offer.releaseBps / 100, '%')}`],
     ['이자 · 수수료', '0'],
     ['서명 기한', expiryLabel(offer.expiresAt)],
   ]
@@ -546,12 +592,15 @@ function BuyerLiveCards({ state, disabled, onAction, pendingIssue }) {
 }
 
 function WalletGate({ role, mode, wait, onConnect }) {
-  const task = role === 'admin' ? '관리자 화면을 이용하려면' : 'Olaf와 대화하려면'
+  const task = role === 'admin' ? '관리자 화면을 이용하려면' : role === 'seller' ? '판매자 화면을 이용하려면' : '구매자 화면을 이용하려면'
+  const guidance = mode === 'phantom'
+    ? '등록된 Phantom 지갑에서 Solana Devnet을 선택하고 Devnet SOL과 Circle Devnet USDC를 준비한 뒤 연결해 주세요.'
+    : '로컬 데모 지갑을 연결해 주세요. 이 모드는 모의 USDC로만 진행됩니다.'
   return (
     <section className="panel wallet-gate" aria-labelledby="wallet-gate-title">
       {role === 'admin' ? <Icon name="wallet" /> : <Avatar />}
       <h2 id="wallet-gate-title">지갑을 먼저 연결해 주세요</h2>
-      <p>{task} {mode === 'phantom' ? '등록된 Phantom 지갑에서 Solana Devnet을 선택한 뒤 연결해 주세요.' : '데모 지갑을 연결해 주세요.'}</p>
+      <p>{task} {guidance}</p>
       <button type="button" className="button primary" onClick={onConnect} disabled={wait}>{wait ? '연결 중…' : '지갑 연결하기'}</button>
     </section>
   )
@@ -572,7 +621,7 @@ function SystemMessage({ message, state, disabled, onAction, pendingIssue }) {
   )
 }
 
-function Chat({ role, state, messages, wait, onSend, onAction, pending }) {
+function Chat({ role, state, walletMode, messages, wait, onSend, onAction, pending }) {
   const [draft, setDraft] = useState('')
   const windowRef = useRef(null)
   const liveVersion = state?.revision
@@ -581,7 +630,7 @@ function Chat({ role, state, messages, wait, onSend, onAction, pending }) {
     if (messages.length && windowRef.current) windowRef.current.scrollTop = windowRef.current.scrollHeight
   }, [messages.length, pending, liveVersion])
 
-  const copy = COPY[role]
+  const copy = roleCopy(role, state, walletMode)
   const disabled = wait
   const latestAction = messages.findLast(message => message.from === 'assistant')?.card?.action
   const issueOrder = latestAction?.type === 'report_issue' ? state?.orders?.find(order => order.id === latestAction.payload?.orderId) : null
@@ -602,7 +651,7 @@ function Chat({ role, state, messages, wait, onSend, onAction, pending }) {
       <header className="panel-heading">
         <div className="panel-heading-label">
           <Avatar />
-          <h2>Olaf</h2>
+          <h2>{copy.assistantLabel}</h2>
         </div>
       </header>
       {role === 'buyer' && state && <BuyerInventory state={state} />}
@@ -625,13 +674,13 @@ function Chat({ role, state, messages, wait, onSend, onAction, pending }) {
             <article key={message.id || index} className={`message ${message.from === 'user' ? 'user' : 'assistant'}`}>
               {message.from !== 'user' && <Avatar small />}
               <div className="message-body">
-                {message.from !== 'user' && <small className="message-label">Olaf</small>}
+                {message.from !== 'user' && <small className="message-label">{copy.assistantLabel}</small>}
                 {message.text && <p className="message-bubble">{message.text}</p>}
                 <AgentCard card={message.card} disabled={disabled} onAction={onAction} state={state} pendingIssue={pendingIssue} />
               </div>
             </article>
           ))}
-          {pending && <div className="message typing"><span className="thinking-avatar" aria-hidden="true"><Avatar small /><span className="thinking-eye first"><i className="thinking-pupil" /></span><span className="thinking-eye second"><i className="thinking-pupil" /></span></span><div className="message-body"><p className="message-bubble">Olaf가 확인하고 있어요…</p></div></div>}
+          {pending && <div className="message typing"><span className="thinking-avatar" aria-hidden="true"><Avatar small /><span className="thinking-eye first"><i className="thinking-pupil" /></span><span className="thinking-eye second"><i className="thinking-pupil" /></span></span><div className="message-body"><p className="message-bubble">{copy.assistantLabel}가 확인하고 있어요…</p></div></div>}
           {state && (
             <div className="chat-live" aria-label="현재 거래 카드" data-revision={liveVersion}>
               {role === 'seller' ? <SellerLiveCards state={state} disabled={disabled} onAction={onAction} /> : <BuyerLiveCards state={state} disabled={disabled} onAction={onAction} pendingIssue={pendingIssue} />}
@@ -642,7 +691,7 @@ function Chat({ role, state, messages, wait, onSend, onAction, pending }) {
       <div className="composer-wrap">
         {messages.length > 0 && actions.length > 0 && <div className="chat-suggestions composer-suggestions">{actions.map(([label, message]) => <button key={label} type="button" disabled={disabled} onClick={() => onSend(message)}>{label}</button>)}</div>}
         <form className="composer" onSubmit={send}>
-          <input aria-label="Olaf에게 보낼 메시지" value={draft} placeholder={copy.placeholder} onChange={event => setDraft(event.target.value)} maxLength={500} autoComplete="off" />
+          <input aria-label={`${copy.assistantLabel}에게 보낼 메시지`} value={draft} placeholder={copy.placeholder} onChange={event => setDraft(event.target.value)} maxLength={500} autoComplete="off" />
           <button className="send-button" type="submit" aria-label="메시지 보내기" disabled={disabled || !draft.trim()}><Icon name="send" /></button>
         </form>
       </div>
@@ -680,7 +729,7 @@ function SellerSidebar({ state, lots, selectedId, onSelect, onNew, onAction, dis
               ['보관증', shortId(lot.nftId)],
               ['로트', shortId(lot.id)],
             ]} />
-            {state?.mandate && <><div className="divider" /><DataList rows={[['위탁 가격 하한', value(state.mandate.floor, ' USDC')], ['위탁 한도', value(state.mandate.max, '박스')]]} /></>}
+            {state?.mandate && <><div className="divider" /><DataList rows={[['위탁 가격 하한', value(state.mandate.floor, ` ${paymentLabel(state)}`)], ['위탁 한도', value(state.mandate.max, '박스')]]} /></>}
           </>
         ) : intake ? (
           <DataList rows={[['입고번호', shortId(intake.id)], ['예정 수량', value(intake.quantity, '박스')], ['진행 상태', INTAKE_STATUSES[intake.status] || intake.status]]} />
@@ -689,11 +738,11 @@ function SellerSidebar({ state, lots, selectedId, onSelect, onNew, onAction, dis
       <Panel title="담보대출" status={loan ? <Status tone={loan.balance === 0 ? 'good' : 'info'}>{loan.balance === 0 ? '완납' : '상환 중'}</Status> : state?.offer ? <Status tone="wait">{OFFER_STATUSES[state.offer.status]}</Status> : null}>
         {loan ? (
           <>
-            <DataList rows={[['남은 원금', <>{value(loan.balance)} <span>USDC</span></>, true], ['최초 원금', value(loan.principal, ' USDC')]]} />
+            <DataList rows={[['남은 원금', <>{value(loan.balance)} <span>{paymentLabel(state)}</span></>, true], ['최초 원금', value(loan.principal, ` ${paymentLabel(state)}`)]]} />
             {loan.balance > 0 && <button type="button" className="button quiet sidebar-action" disabled={disabled} onClick={() => onAction({ type: 'repay_all', payload: {} })}>잔액 전액 상환</button>}
           </>
         ) : state?.offer ? (
-          <DataList rows={[['제안 원금', <>{value(state.offer.amount)} <span>USDC</span></>, true], ['조건 버전', shortId(state.offer.version)]]} />
+          <DataList rows={[['제안 원금', <>{value(state.offer.amount)} <span>{paymentLabel(state)}</span></>, true], ['조건 버전', shortId(state.offer.version)]]} />
         ) : <Empty title="활성 대출이 없어요" />}
       </Panel>
       {state?.chainEnabled && (
@@ -843,7 +892,7 @@ function MarketPricePanel({ wallet, lotId }) {
   )
 }
 
-function AdminOrderLeg({ order, onAction, disabled }) {
+function AdminOrderLeg({ order, paymentToken, onAction, disabled }) {
   const due = order.repaymentDue ?? Math.max(0, (order.repaymentRequired || 0) - (order.repaid || 0))
   const openIssue = hasOpenIssue(order)
   const releaseDeadline = order.releaseDeadline ?? order.expiresAt
@@ -851,7 +900,7 @@ function AdminOrderLeg({ order, onAction, disabled }) {
   const status = openIssue ? '인수 문제 확인 중' : expired ? '출고 승인 기한 경과' : order.status === 'funded' && due > 0 ? '상환 대기' : ORDER_STATUSES[order.status] || order.status
   return (
     <AdminActionCard title={`${shortId(order.id)} · ${value(order.quantity, '박스')}`}
-      note={`구매대금 ${value(order.total)} · 도매상 상환 ${value(order.repaid || 0)} / ${value(order.repaymentRequired || 0)} USDC`}
+      note={`구매대금 ${value(order.total)} ${paymentToken} · 판매자 상환 ${value(order.repaid || 0)} / ${value(order.repaymentRequired || 0)} ${paymentToken}`}
       status={status} tone={openIssue || due > 0 || expired ? 'wait' : order.status === 'settled' ? 'good' : 'info'}>
       {(order.lotId || order.seller) && <p>{[order.lotId && `로트 ${shortId(order.lotId)}`, order.seller && `판매자 ${shortId(order.seller)}`].filter(Boolean).join(' · ')}</p>}
       {order.status === 'funded' && (
@@ -868,7 +917,7 @@ function AdminOrderLeg({ order, onAction, disabled }) {
           <p>{ISSUE_REASONS[order.issue.reason] || ISSUE_REASONS.other} · 구매대금 예치 중</p>
           <button type="button" className="button quiet" disabled={disabled} onClick={() => onAction(orderAction('resolve_issue', order))}>문제 처리 완료</button>
         </>
-      ) : order.status === 'handedOver' && <p>구매자가 인수하면 에스크로 전액이 도매상에게 지급됩니다.</p>}
+      ) : order.status === 'handedOver' && <p>구매자가 인수하면 에스크로 전액이 판매자에게 지급됩니다.</p>}
     </AdminActionCard>
   )
 }
@@ -893,9 +942,9 @@ function AdminDashboard({ state, selectedId, onSelect, disabled, onAction, walle
     <>
       <div className="stats-grid">
         {[
-          ['Olaf 테스트 금고', state?.balances?.treasury, 'USDC'],
+          [treasuryLabel(state), state?.balances?.treasury, paymentLabel(state)],
           ['실물 보관 수량', !state || summaryUnavailable ? null : physical, '박스'],
-          ['대출 잔액', loanBalance, 'USDC'],
+          ['대출 잔액', loanBalance, paymentLabel(state)],
           ['진행 중인 주문', pending.length, '건'],
         ].map(([key, amount, unit]) => <div className="stat-cell" key={key}><span>{key}</span><strong>{value(amount)}<small>{unit}</small></strong></div>)}
       </div>
@@ -931,9 +980,9 @@ function AdminDashboard({ state, selectedId, onSelect, disabled, onAction, walle
               <section className="admin-checkout" key={id}>
                 <h3>묶음 주문 · {shortId(id)}</h3>
                 <CheckoutProgress orders={legs} />
-                {legs.map(order => <AdminOrderLeg key={order.id} order={order} onAction={onAction} disabled={disabled} />)}
+                {legs.map(order => <AdminOrderLeg key={order.id} order={order} paymentToken={paymentLabel(state)} onAction={onAction} disabled={disabled} />)}
               </section>
-            ) : <AdminOrderLeg key={id} order={legs[0]} onAction={onAction} disabled={disabled} />)}
+            ) : <AdminOrderLeg key={id} order={legs[0]} paymentToken={paymentLabel(state)} onAction={onAction} disabled={disabled} />)}
           </Panel>
         </div>
         <div className="admin-column">
@@ -985,12 +1034,12 @@ function ReviewDialog({ action, state, inProgress, wallet, onCancel, onConfirm }
   }
   const amount = amounts[action.type]
   const flow = {
-    accept_loan_offer: 'Olaf 금고 → 도매상',
+    accept_loan_offer: 'Olaf 금고 → 판매자',
     fund_order: '구매자 → 주문 에스크로',
     fund_bundle: '구매자 → 판매자별 주문 에스크로',
-    repay_for_order: '도매상 → Olaf 금고',
-    repay_all: '도매상 → Olaf 금고',
-    confirm_receipt: '주문 에스크로 → 도매상',
+    repay_for_order: '판매자 → Olaf 금고',
+    repay_all: '판매자 → Olaf 금고',
+    confirm_receipt: '주문 에스크로 → 판매자',
     cancel_order: '주문 에스크로 → 구매자',
   }[action.type]
 
@@ -1023,7 +1072,7 @@ function ReviewDialog({ action, state, inProgress, wallet, onCancel, onConfirm }
         ...(quote?.allocations?.length ? [['전체 수량', value(quote.quantity, '박스')]] : []),
         ...(Number.isFinite(amount) ? [['금액', tokenAmount(amount, state), true]] : []),
         ...(action.type === 'verify_intake_and_mint' ? [['적격 수량', value(action.payload?.quantity, '박스')]] : []),
-        ...(action.type === 'set_mandate' ? [['최저 판매가', value(action.payload?.floor, ' USDC')], ['위탁 한도', value(action.payload?.max, '박스')]] : []),
+        ...(action.type === 'set_mandate' ? [['최저 판매가', value(action.payload?.floor, ` ${paymentLabel(state)}`)], ['위탁 한도', value(action.payload?.max, '박스')]] : []),
       ]} />
       {isIntake && (
         <fieldset className="intake-service-fields" disabled={inProgress}>
@@ -1034,7 +1083,7 @@ function ReviewDialog({ action, state, inProgress, wallet, onCancel, onConfirm }
           {consignmentRequested && (
             <>
               <div className="intake-consignment-inputs">
-                <label>박스당 최저 판매가 (USDC)
+                <label>{`박스당 최저 판매가 (${paymentLabel(state)})`}
                   <input inputMode="decimal" value={consignmentFloor} aria-invalid={Boolean(consignmentFloor && !floorValid)}
                     onChange={event => setConsignmentFloor(event.target.value)} maxLength={16} />
                 </label>
@@ -1287,9 +1336,10 @@ export function Workspace({ role, initialWalletMode = 'local', adminSessionContr
     }
   }
 
-  const copy = COPY[role]
   const walletMode = wallet?.mode ?? initialWalletMode
   const disabled = !wallet || wait
+  const displayState = role === 'seller' ? activeState : state
+  const copy = roleCopy(role, displayState, walletMode)
   const signedTransactions = state?.pendingTransactions?.filter(transaction => transaction.status === 'signed') || []
   const reviewState = lotWithWalletState(state, lots?.find(view => lotIdOf(view) === review?.payload?.lotId))
 
@@ -1314,11 +1364,11 @@ export function Workspace({ role, initialWalletMode = 'local', adminSessionContr
             </Panel>
         ) : (
           <div className={role === 'seller' ? 'seller-grid' : undefined}>
-            <Chat key={`${role}:${wallet.address}`} role={role} state={role === 'seller' ? activeState : state} messages={messages} wait={wait} onSend={sendChat} onAction={onAction} pending={chatPending} />
+            <Chat key={`${role}:${wallet.address}`} role={role} state={role === 'seller' ? activeState : state} walletMode={walletMode} messages={messages} wait={wait} onSend={sendChat} onAction={onAction} pending={chatPending} />
             {role === 'seller' && <SellerSidebar state={activeState} lots={lots} selectedId={selectedLotId} onSelect={selectLot} onNew={startIntake} onAction={onAction} disabled={disabled} />}
           </div>
         )}
-        {wallet && role !== 'admin' && mode === 'rules' && <footer className="workspace-footer"><span>규칙 기반 채팅</span></footer>}
+        {wallet && role !== 'admin' && mode === 'rules' && <footer className="workspace-footer"><span>{`규칙 기반 채팅 · 결제 단위 ${paymentLabel(displayState)}`}</span></footer>}
       </main>
       {review && wallet && <ReviewDialog action={review} state={reviewState} wallet={wallet} inProgress={wait} onCancel={() => setReview(null)} onConfirm={runAction} />}
     </>
